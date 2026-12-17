@@ -1,0 +1,39 @@
+name: Build Release ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version matches tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' ehowme-migrate.php | awk '{print $NF}')
+          STABLE=$(grep -m1 -E '^Stable tag:' readme.txt | awk '{print $NF}')
+          CONST=$(grep -m1 "EMG_VERSION'" ehowme-migrate.php | sed -E "s/.*'EMG_VERSION', '([^']+)'.*/\1/")
+          echo "tag=$TAG header=$HEADER stable=$STABLE const=$CONST"
+          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$STABLE" ] || [ "$TAG" != "$CONST" ]; then
+            echo "::error::Version mismatch: tag v$TAG, header $HEADER, readme Stable tag $STABLE, EMG_VERSION $CONST"
+            exit 1
+          fi
+
+      - name: Create plugin ZIP
+        run: |
+          mkdir -p build/ehowme-migrate
+          rsync -a --exclude-from=.distignore ./ build/ehowme-migrate/
+          cd build && zip -rq ../ehowme-migrate.zip ehowme-migrate/
+          cd .. && unzip -l ehowme-migrate.zip | tail -n 5
+
+      - name: Upload ZIP to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ehowme-migrate.zip

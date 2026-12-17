@@ -110,3 +110,4 @@ Developers can use the `emg_import_replacements` filter (array of old => new str
 
 = 1.0.0 =
 * First release: export/import of database and wp-content, browser download, Google Drive upload with OAuth 2.0 and 8 MB resumable chunks, serialization-safe URL replacement, zip with tar fallback, chunked AJAX processing.
+* Automatic updates from GitHub releases.

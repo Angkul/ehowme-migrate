@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name:       eHowMe Migrate
+ * Plugin URI:        https://github.com/Angkul/ehowme-migrate
  * Description:       Export your whole WordPress site (database + wp-content) into one archive, download it or send it to Google Drive, and import it on any host with safe address replacement.
  * Version:           1.0.0
  * Requires at least: 6.0
@@ -22,6 +23,29 @@ define( 'EMG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMG_URL', plugin_dir_url( __FILE__ ) );
 define( 'EMG_BASENAME', plugin_basename( __FILE__ ) );
 define( 'EMG_SLUG', 'ehowme-migrate' );
+
+// Auto-update from GitHub releases (uses the ehowme-migrate.zip asset attached to each release).
+$emg_puc = EMG_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
+if ( file_exists( $emg_puc ) ) {
+	require_once $emg_puc;
+	$emg_updater = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+		'https://github.com/Angkul/ehowme-migrate/',
+		__FILE__,
+		EMG_SLUG
+	);
+	$emg_updater->getVcsApi()->enableReleaseAssets();
+	// Show "tested up to" as the site's own WordPress version in the update popup.
+	add_filter(
+		'puc_request_info_result-' . EMG_SLUG,
+		static function ( $info ) {
+			if ( $info ) {
+				$info->tested = get_bloginfo( 'version' );
+			}
+			return $info;
+		}
+	);
+}
+unset( $emg_puc );
 
 if ( PHP_VERSION_ID < 80100 ) {
 	add_action(

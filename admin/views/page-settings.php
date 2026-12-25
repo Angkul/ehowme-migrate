@@ -132,7 +132,7 @@ $emg_messages  = array(
 		<ol class="emg-steps">
 			<li><?php esc_html_e( 'Open console.cloud.google.com and create (or pick) a project.', 'ehowme-migrate' ); ?></li>
 			<li><?php esc_html_e( 'APIs & Services → Library → enable "Google Drive API".', 'ehowme-migrate' ); ?></li>
-			<li><?php esc_html_e( 'OAuth consent screen: choose External, fill in the app name and your email, and add yourself as a test user (or publish the app).', 'ehowme-migrate' ); ?></li>
+			<li><?php esc_html_e( 'Google Auth Platform: choose External, fill in the app name and your email, then open Audience and click Publish app. While the app is in Testing, Google disconnects it every 7 days.', 'ehowme-migrate' ); ?></li>
 			<li><?php esc_html_e( 'Credentials → Create credentials → OAuth client ID → Web application.', 'ehowme-migrate' ); ?></li>
 			<li><?php esc_html_e( 'Add the redirect URI shown on the left under "Authorized redirect URIs".', 'ehowme-migrate' ); ?></li>
 			<li><?php esc_html_e( 'Copy the Client ID and Client secret here, save, then click Connect Google Drive.', 'ehowme-migrate' ); ?></li>

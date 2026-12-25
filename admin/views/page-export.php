@@ -71,7 +71,7 @@ $emg_format    = EMG_Archive::choose_format();
 		<h3><?php esc_html_e( 'How it works', 'ehowme-migrate' ); ?></h3>
 		<ol>
 			<li><?php esc_html_e( 'Export here and keep the archive file.', 'ehowme-migrate' ); ?></li>
-			<li><?php esc_html_e( 'Install eHowMe Migrate on the new site.', 'ehowme-migrate' ); ?></li>
+			<li><?php esc_html_e( 'Install EHM WP Migrate on the new site.', 'ehowme-migrate' ); ?></li>
 			<li><?php esc_html_e( 'Open Import there and choose the archive.', 'ehowme-migrate' ); ?></li>
 		</ol>
 		<p class="emg-meta">

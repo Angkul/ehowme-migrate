@@ -318,7 +318,7 @@ final class EMG_GDrive {
 					array(
 						'name'        => $file_name,
 						'parents'     => array( $folder ),
-						'description' => sprintf( 'eHowMe Migrate backup of %s', home_url() ),
+						'description' => sprintf( 'EHM WP Migrate backup of %s', home_url() ),
 					)
 				),
 			)

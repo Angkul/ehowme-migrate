@@ -71,7 +71,7 @@ final class EMG_CLI {
 	 * ## OPTIONS
 	 *
 	 * [--drive]
-	 * : Upload the archive to Google Drive (connect Drive in wp-admin → eHowMe Migrate → Settings first).
+	 * : Upload the archive to Google Drive (connect Drive in wp-admin → EHM WP Migrate → Settings first).
 	 *
 	 * [--no-database]
 	 * [--no-media]
@@ -138,7 +138,7 @@ final class EMG_CLI {
 	 * ## OPTIONS
 	 *
 	 * <file>
-	 * : Path to a .zip or .tar made by eHowMe Migrate, or the name of a stored backup.
+	 * : Path to a .zip or .tar made by EHM WP Migrate, or the name of a stored backup.
 	 *
 	 * [--yes]
 	 * : Do not ask for confirmation.
@@ -254,7 +254,7 @@ final class EMG_CLI {
 		}
 		$rows[] = array(
 			'check' => 'Google Drive',
-			'value' => EMG_GDrive::is_connected() ? 'connected ' . EMG_GDrive::account_label() . ' → "' . EMG_Settings::folder_name() . '"' : 'not connected (wp-admin → eHowMe Migrate → Settings)',
+			'value' => EMG_GDrive::is_connected() ? 'connected ' . EMG_GDrive::account_label() . ' → "' . EMG_Settings::folder_name() . '"' : 'not connected (wp-admin → EHM WP Migrate → Settings)',
 			'ok'    => EMG_GDrive::is_connected() ? 'ok' : 'CHECK',
 		);
 		WP_CLI\Utils\format_items( 'table', $rows, array( 'check', 'value', 'ok' ) );

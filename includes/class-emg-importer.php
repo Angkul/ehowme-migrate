@@ -35,7 +35,7 @@ final class EMG_Importer {
 	public static function start_upload( string $file_name, int $size ): EMG_Job {
 		$ext = strtolower( pathinfo( $file_name, PATHINFO_EXTENSION ) );
 		if ( ! in_array( $ext, array( 'zip', 'tar' ), true ) ) {
-			throw new RuntimeException( __( 'Please choose a .zip or .tar backup made by eHowMe Migrate.', 'ehowme-migrate' ) );
+			throw new RuntimeException( __( 'Please choose a .zip or .tar backup made by EHM WP Migrate.', 'ehowme-migrate' ) );
 		}
 		if ( $size <= 0 ) {
 			throw new RuntimeException( __( 'The chosen file is empty.', 'ehowme-migrate' ) );
@@ -158,11 +158,11 @@ final class EMG_Importer {
 		$path   = (string) $job->data['archive_path'];
 		$format = EMG_Archive::detect_format( $path );
 		if ( null === $format ) {
-			throw new RuntimeException( __( 'This file is not a zip or tar archive. Please choose a backup made by eHowMe Migrate.', 'ehowme-migrate' ) );
+			throw new RuntimeException( __( 'This file is not a zip or tar archive. Please choose a backup made by EHM WP Migrate.', 'ehowme-migrate' ) );
 		}
 		$manifest = EMG_Archive::read_manifest( $path, $format );
-		if ( null === $manifest || 'eHowMe Migrate' !== ( $manifest['generator'] ?? '' ) ) {
-			throw new RuntimeException( __( 'This archive was not made by eHowMe Migrate (its manifest.json is missing).', 'ehowme-migrate' ) );
+		if ( null === $manifest || EMG_GENERATOR !== ( $manifest['generator'] ?? '' ) ) {
+			throw new RuntimeException( __( 'This archive was not made by EHM WP Migrate (its manifest.json is missing).', 'ehowme-migrate' ) );
 		}
 		if ( is_multisite() ) {
 			throw new RuntimeException( __( 'Multisite networks are not supported by this version.', 'ehowme-migrate' ) );

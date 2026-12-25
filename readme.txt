@@ -1,10 +1,10 @@
-=== eHowMe Migrate ===
+=== EHM WP Migrate ===
 Contributors: ehowme
 Tags: migration, backup, export, import, google drive
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Move or back up a whole WordPress site (database + wp-content) as one archive. D
 
 == Description ==
 
-eHowMe Migrate packs your site into a single archive and restores it on any host.
+EHM WP Migrate packs your site into a single archive and restores it on any host.
 
 * **Export** the database and everything in wp-content (media, themes, plugins, must-use plugins) into one file.
 * **Download** the archive through your browser, or **upload it to Google Drive** in a folder you choose (default "eHowMe Backups").
@@ -28,16 +28,16 @@ What you can leave out (Export → Advanced options): spam comments, post revisi
 
 1. Zip the `ehowme-migrate` folder (or use the provided `ehowme-migrate.zip`).
 2. In WordPress go to Plugins → Add New → Upload Plugin, choose the zip and activate it.
-3. Open **eHowMe Migrate** in the admin menu.
+3. Open **EHM WP Migrate** in the admin menu.
 
 = Connecting Google Drive (uses your own Google Cloud client) =
 
 1. Go to https://console.cloud.google.com/ and create or select a project.
 2. APIs & Services → Library → enable **Google Drive API**.
-3. APIs & Services → OAuth consent screen → External. Fill in the app name and your email. Add your Google account as a test user (or publish the app).
+3. Google Auth Platform → External. Fill in the app name and your email, then open Audience and click **Publish app**. While the app is in Testing, Google disconnects it every 7 days.
 4. APIs & Services → Credentials → Create credentials → **OAuth client ID** → application type **Web application**.
-5. Under "Authorized redirect URIs" paste the address shown in eHowMe Migrate → Settings (it looks like `https://your-site.com/wp-admin/admin-post.php?action=emg_gdrive_callback`).
-6. Copy the Client ID and Client secret into eHowMe Migrate → Settings, click **Save settings**, then **Connect Google Drive** and allow access.
+5. Under "Authorized redirect URIs" paste the address shown in EHM WP Migrate → Settings (it looks like `https://your-site.com/wp-admin/admin-post.php?action=emg_gdrive_callback`).
+6. Copy the Client ID and Client secret into EHM WP Migrate → Settings, click **Save settings**, then **Connect Google Drive** and allow access.
 
 The plugin asks only for the `drive.file` permission: it can see and manage only the files and folders it creates. The client secret and the Google refresh token are stored encrypted with your site's security keys.
 
@@ -107,6 +107,11 @@ Developers can use the `emg_import_replacements` filter (array of old => new str
 * Archive layout: `manifest.json`, `wp-content/...`, `database.sql`.
 
 == Changelog ==
+
+= 1.0.1 =
+* Renamed from eHowMe Migrate to EHM WP Migrate. The plugin folder, settings, backups and WP-CLI commands are unchanged, and backups made with 1.0.0 can still be imported.
+* Added links to the online manual.
+* Google Drive setup steps now say to publish the Google app, because connections made in Testing expire after 7 days.
 
 = 1.0.0 =
 * First release: export/import of database and wp-content, browser download, Google Drive upload with OAuth 2.0 and 8 MB resumable chunks, serialization-safe URL replacement, zip with tar fallback, chunked AJAX processing.

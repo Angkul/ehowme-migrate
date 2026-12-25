@@ -27,6 +27,7 @@ final class EMG_Plugin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( self::CRON, array( 'EMG_Storage', 'cleanup' ) );
 		add_filter( 'plugin_action_links_' . EMG_BASENAME, array( $this, 'action_links' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'row_meta' ), 10, 2 );
 
 		foreach ( array( 'export_start', 'step', 'import_start', 'upload_chunk', 'import_backup', 'import_confirm', 'drive_upload', 'cancel', 'delete_backup' ) as $action ) {
 			add_action( 'wp_ajax_emg_' . $action, array( $this, 'ajax_' . $action ) );
@@ -53,7 +54,7 @@ final class EMG_Plugin {
 
 	public function menu(): void {
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="black" d="M10 2 3 6v8l7 4 7-4V6l-7-4zm0 2.2 4.6 2.6L10 9.4 5.4 6.8 10 4.2zM5 8.5l4 2.3v4.6l-4-2.3V8.5zm6 6.9v-4.6l4-2.3v4.6l-4 2.3z"/></svg>' );
-		add_menu_page( __( 'eHowMe Migrate', 'ehowme-migrate' ), __( 'eHowMe Migrate', 'ehowme-migrate' ), self::CAP, 'emg-export', array( $this, 'page_export' ), $icon, 76 );
+		add_menu_page( __( 'EHM WP Migrate', 'ehowme-migrate' ), __( 'EHM WP Migrate', 'ehowme-migrate' ), self::CAP, 'emg-export', array( $this, 'page_export' ), $icon, 76 );
 		add_submenu_page( 'emg-export', __( 'Export', 'ehowme-migrate' ), __( 'Export', 'ehowme-migrate' ), self::CAP, 'emg-export', array( $this, 'page_export' ) );
 		add_submenu_page( 'emg-export', __( 'Import', 'ehowme-migrate' ), __( 'Import', 'ehowme-migrate' ), self::CAP, 'emg-import', array( $this, 'page_import' ) );
 		add_submenu_page( 'emg-export', __( 'Backups', 'ehowme-migrate' ), __( 'Backups', 'ehowme-migrate' ), self::CAP, 'emg-backups', array( $this, 'page_backups' ) );
@@ -67,6 +68,13 @@ final class EMG_Plugin {
 
 	public function action_links( array $links ): array {
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=emg-export' ) ) . '">' . esc_html__( 'Export', 'ehowme-migrate' ) . '</a>' );
+		return $links;
+	}
+
+	public function row_meta( array $links, string $file ): array {
+		if ( EMG_BASENAME === $file ) {
+			$links[] = '<a href="' . esc_url( EMG_DOCS_URL ) . '" target="_blank" rel="noopener">คู่มือ</a>';
+		}
 		return $links;
 	}
 

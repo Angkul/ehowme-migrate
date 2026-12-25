@@ -1,12 +1,13 @@
 <?php
 /**
- * Plugin Name:       eHowMe Migrate
- * Plugin URI:        https://github.com/Angkul/ehowme-migrate
+ * Plugin Name:       EHM WP Migrate
+ * Plugin URI:        https://www.ehowme.com/ehm-wp-migrate/
  * Description:       Export your whole WordPress site (database + wp-content) into one archive, download it or send it to Google Drive, and import it on any host with safe address replacement.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            eHowMe
+ * Author URI:        https://www.ehowme.com/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ehowme-migrate
@@ -17,12 +18,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EMG_VERSION', '1.0.0' );
+define( 'EMG_VERSION', '1.0.1' );
 define( 'EMG_FILE', __FILE__ );
 define( 'EMG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMG_URL', plugin_dir_url( __FILE__ ) );
 define( 'EMG_BASENAME', plugin_basename( __FILE__ ) );
 define( 'EMG_SLUG', 'ehowme-migrate' );
+define( 'EMG_DOCS_URL', 'https://www.ehowme.com/ehm-wp-migrate/docs/' );
+// Identifies our archives in manifest.json. Kept from 1.0.0 (old plugin name) so backups work across versions.
+define( 'EMG_GENERATOR', 'eHowMe Migrate' );
 
 // Auto-update from GitHub releases (uses the ehowme-migrate.zip asset attached to each release).
 $emg_puc = EMG_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
@@ -52,7 +56,7 @@ if ( PHP_VERSION_ID < 80100 ) {
 		'admin_notices',
 		static function () {
 			echo '<div class="notice notice-error"><p>';
-			echo esc_html__( 'eHowMe Migrate needs PHP 8.1 or newer. Please ask your host to upgrade PHP.', 'ehowme-migrate' );
+			echo esc_html__( 'EHM WP Migrate needs PHP 8.1 or newer. Please ask your host to upgrade PHP.', 'ehowme-migrate' );
 			echo '</p></div>';
 		}
 	);

@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="emg-grid">
 	<div class="emg-card emg-main">
 		<h2><?php esc_html_e( 'Import site', 'ehowme-migrate' ); ?></h2>
-		<p class="emg-lead"><?php esc_html_e( 'Restore an archive made with eHowMe Migrate. Old addresses inside the database are changed to this site\'s address automatically.', 'ehowme-migrate' ); ?></p>
+		<p class="emg-lead"><?php esc_html_e( 'Restore an archive made with EHM WP Migrate. Old addresses inside the database are changed to this site\'s address automatically.', 'ehowme-migrate' ); ?></p>
 
 		<label id="emg-drop" class="emg-drop" for="emg-file">
 			<span class="emg-drop-icon" aria-hidden="true"></span>

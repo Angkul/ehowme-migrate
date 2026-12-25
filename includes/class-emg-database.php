@@ -23,7 +23,7 @@ final class EMG_Database {
 		global $wpdb;
 		$dbh = $wpdb->dbh;
 		if ( ! $dbh instanceof mysqli ) {
-			throw new RuntimeException( __( 'eHowMe Migrate needs a MySQL or MariaDB database (the mysqli connection was not found).', 'ehowme-migrate' ) );
+			throw new RuntimeException( __( 'EHM WP Migrate needs a MySQL or MariaDB database (the mysqli connection was not found).', 'ehowme-migrate' ) );
 		}
 		return $dbh;
 	}
@@ -135,7 +135,7 @@ final class EMG_Database {
 		try {
 			if ( ! $st['header'] ) {
 				global $wpdb;
-				fwrite( $fh, "-- eHowMe Migrate database dump\n-- Generated: " . gmdate( 'Y-m-d H:i:s' ) . " UTC\n-- Server: " . $wpdb->db_server_info() . "\n-- Prefix: " . $st['prefix'] . "\n\n" );
+				fwrite( $fh, "-- EHM WP Migrate database dump\n-- Generated: " . gmdate( 'Y-m-d H:i:s' ) . " UTC\n-- Server: " . $wpdb->db_server_info() . "\n-- Prefix: " . $st['prefix'] . "\n\n" );
 				$st['header'] = true;
 			}
 			$tables = (array) $st['tables'];

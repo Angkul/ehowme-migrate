@@ -1,4 +1,4 @@
-/* eHowMe Migrate admin script: runs export/import jobs step by step over AJAX. */
+/* EHM WP Migrate admin script: runs export/import jobs step by step over AJAX. */
 (function () {
 	'use strict';
 

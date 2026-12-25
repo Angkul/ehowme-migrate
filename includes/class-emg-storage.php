@@ -47,7 +47,7 @@ final class EMG_Storage {
 
 	private static function protect( string $dir ): void {
 		$files = array(
-			'.htaccess'  => "# eHowMe Migrate: private files\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tOrder allow,deny\n\tDeny from all\n</IfModule>\nOptions -Indexes\n",
+			'.htaccess'  => "# EHM WP Migrate: private files\n<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tOrder allow,deny\n\tDeny from all\n</IfModule>\nOptions -Indexes\n",
 			'index.php'  => "<?php\n// Silence is golden.\n",
 			'index.html' => '',
 			'web.config' => "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n  <system.webServer>\n    <authorization>\n      <deny users=\"*\" />\n    </authorization>\n  </system.webServer>\n</configuration>\n",

@@ -1,4 +1,4 @@
-\# eHowMe Migrate
+\# EHM WP Migrate
 
 WordPress plugin: export/import ทั้งเว็บ (DB + wp-content) และ backup ขึ้น Google Drive
 

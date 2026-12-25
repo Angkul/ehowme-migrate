@@ -116,7 +116,7 @@ final class EMG_Exporter {
 		$job->data['archive_name'] = $name;
 		$job->data['archive_path'] = $job->work_dir() . '/' . $name;
 		$job->data['manifest']     = array(
-			'generator'      => 'eHowMe Migrate',
+			'generator'      => EMG_GENERATOR,
 			'format_version' => 1,
 			'plugin_version' => EMG_VERSION,
 			'created'        => gmdate( 'c' ),

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 $emg_report   = EMG_Env::report();
 $emg_redirect = EMG_GDrive::redirect_uri();
-$emg_wpconfig = "// eHowMe Migrate: เว็บอยู่หลัง Cloudflare Tunnel ให้ WordPress รู้ว่าผู้ใช้เข้าด้วย HTTPS\n"
+$emg_wpconfig = "// EHM WP Migrate: เว็บอยู่หลัง Cloudflare Tunnel ให้ WordPress รู้ว่าผู้ใช้เข้าด้วย HTTPS\n"
 	. "if ( ( isset( \$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === \$_SERVER['HTTP_X_FORWARDED_PROTO'] )\n"
 	. "\t|| ( isset( \$_SERVER['HTTP_CF_VISITOR'] ) && false !== strpos( \$_SERVER['HTTP_CF_VISITOR'], 'https' ) ) ) {\n"
 	. "\t\$_SERVER['HTTPS'] = 'on';\n"
@@ -34,12 +34,13 @@ $emg_ssh_cfg  = "Host home-server\n\tHostName ssh." . ( $emg_host ? $emg_host : 
 <div class="emg-grid emg-help">
 	<div class="emg-main">
 		<div class="emg-card">
-			<h2>วิธีใช้ eHowMe Migrate</h2>
+			<h2>วิธีใช้ EHM WP Migrate</h2>
 			<p class="emg-lead">ย้ายหรือสำรองเว็บทั้งเว็บ (ฐานข้อมูล + โฟลเดอร์ wp-content) เป็นไฟล์เดียว แล้วดาวน์โหลดหรือส่งขึ้น Google Drive</p>
+			<p><a href="<?php echo esc_url( EMG_DOCS_URL ); ?>" target="_blank" rel="noopener">อ่านคู่มือฉบับเต็มที่ ehowme.com</a></p>
 
 			<h3><span class="emg-num">1</span> สำรองเว็บ (Export)</h3>
 			<ol>
-				<li>ไปที่เมนู <strong>eHowMe Migrate → Export</strong></li>
+				<li>ไปที่เมนู <strong>EHM WP Migrate → Export</strong></li>
 				<li>ถ้าไม่อยากเอาบางส่วน กด <em>Advanced options</em> แล้วติ๊กสิ่งที่จะไม่เอา (เช่น สแปมคอมเมนต์ หรือโฟลเดอร์แคช)</li>
 				<li>กด <strong>Download to computer</strong> เพื่อดาวน์โหลด หรือ <strong>Upload to Google Drive</strong> เพื่อส่งขึ้น Drive</li>
 				<li>รอจนแถบเต็ม 100% <strong>อย่าปิดแท็บ</strong> ระหว่างทำงาน (เว็บใหญ่อาจใช้หลายนาที)</li>
@@ -48,7 +49,7 @@ $emg_ssh_cfg  = "Host home-server\n\tHostName ssh." . ( $emg_host ? $emg_host : 
 			<h3><span class="emg-num">2</span> ย้ายไปเว็บใหม่ / กู้คืน (Import)</h3>
 			<ol>
 				<li>ติดตั้ง WordPress ว่าง ๆ ที่ปลายทาง แล้วติดตั้งปลั๊กอินนี้ (Plugins → Add New → Upload Plugin → เลือก <code>ehowme-migrate.zip</code>)</li>
-				<li>ไปที่ <strong>eHowMe Migrate → Import</strong> แล้วลากไฟล์ .zip (หรือ .tar) มาวาง</li>
+				<li>ไปที่ <strong>EHM WP Migrate → Import</strong> แล้วลากไฟล์ .zip (หรือ .tar) มาวาง</li>
 				<li>ตรวจข้อมูลในหน้าต่างยืนยัน ติ๊ก "I understand…" แล้วกด <strong>Import now</strong></li>
 				<li>เสร็จแล้วระบบจะให้ล็อกอินใหม่ ด้วย<strong>ชื่อผู้ใช้และรหัสผ่านของเว็บต้นทาง</strong></li>
 				<li>ไปที่ <strong>Settings → Permalinks</strong> แล้วกด <strong>Save Changes</strong> หนึ่งครั้ง</li>
@@ -62,7 +63,7 @@ $emg_ssh_cfg  = "Host home-server\n\tHostName ssh." . ( $emg_host ? $emg_host : 
 			<ol>
 				<li>เปิด <code>console.cloud.google.com</code> สร้างโปรเจกต์ใหม่</li>
 				<li>APIs &amp; Services → Library → เปิดใช้ <strong>Google Drive API</strong></li>
-				<li>OAuth consent screen → เลือก <strong>External</strong> ใส่ชื่อแอปและอีเมล แล้วเพิ่มบัญชี Google ของคุณเป็น <em>Test user</em></li>
+				<li>Google Auth Platform → เลือก <strong>External</strong> ใส่ชื่อแอปและอีเมล แล้วไปที่ <strong>Audience</strong> กด <strong>Publish app</strong> (ถ้าค้างเป็น Testing การเชื่อมต่อจะหลุดทุก 7 วัน)</li>
 				<li>Credentials → Create credentials → <strong>OAuth client ID</strong> → ชนิด <strong>Web application</strong></li>
 				<li>ช่อง <em>Authorized redirect URIs</em> ใส่ที่อยู่นี้ให้ตรงทุกตัวอักษร:
 					<div class="emg-copy"><input type="text" id="emg-help-redirect" class="large-text code" readonly value="<?php echo esc_attr( $emg_redirect ); ?>"><button type="button" class="button emg-copy-btn" data-copy="#emg-help-redirect">Copy</button></div>

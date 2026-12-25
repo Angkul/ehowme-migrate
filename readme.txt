@@ -2,9 +2,9 @@
 Contributors: ehowme
 Tags: migration, backup, export, import, google drive
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Move or back up a whole WordPress site (database + wp-content) as one archive. D
 == Description ==
 
 EHM WP Migrate packs your site into a single archive and restores it on any host.
+
+Thai manual with screenshots: https://www.ehowme.com/ehm-wp-migrate/docs/
 
 * **Export** the database and everything in wp-content (media, themes, plugins, must-use plugins) into one file.
 * **Download** the archive through your browser, or **upload it to Google Drive** in a folder you choose (default "eHowMe Backups").
@@ -106,7 +108,17 @@ Developers can use the `emg_import_replacements` filter (array of old => new str
 * Storage folder: `emg_storage_dir` filter.
 * Archive layout: `manifest.json`, `wp-content/...`, `database.sql`.
 
+== Screenshots ==
+
+1. Export: choose what to leave out and where to keep the file
+2. Import: check the source and target site before you confirm
+3. Done: the site address was updated
+
 == Changelog ==
+
+= 1.0.2 =
+* Banner, icon and screenshots in the details window and on the update screens.
+* Tested with WordPress 7.2.
 
 = 1.0.1 =
 * Renamed from eHowMe Migrate to EHM WP Migrate. The plugin folder, settings, backups and WP-CLI commands are unchanged, and backups made with 1.0.0 can still be imported.

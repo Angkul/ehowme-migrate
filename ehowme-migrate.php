@@ -3,7 +3,7 @@
  * Plugin Name:       EHM WP Migrate
  * Plugin URI:        https://www.ehowme.com/ehm-wp-migrate/
  * Description:       Export your whole WordPress site (database + wp-content) into one archive, download it or send it to Google Drive, and import it on any host with safe address replacement.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            eHowMe
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EMG_VERSION', '1.0.1' );
+define( 'EMG_VERSION', '1.0.2' );
 define( 'EMG_FILE', __FILE__ );
 define( 'EMG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMG_URL', plugin_dir_url( __FILE__ ) );
@@ -38,12 +38,38 @@ if ( file_exists( $emg_puc ) ) {
 		EMG_SLUG
 	);
 	$emg_updater->getVcsApi()->enableReleaseAssets();
-	// Show "tested up to" as the site's own WordPress version in the update popup.
+	// Icon, banner and screenshots of the details window; "tested up to" is the site's own WordPress version.
 	add_filter(
 		'puc_request_info_result-' . EMG_SLUG,
 		static function ( $info ) {
 			if ( $info ) {
-				$info->tested = get_bloginfo( 'version' );
+				$info->tested  = get_bloginfo( 'version' );
+				$info->icons   = array(
+					'1x' => EMG_URL . 'assets/icon-128x128.png?v=' . EMG_VERSION,
+					'2x' => EMG_URL . 'assets/icon-256x256.png?v=' . EMG_VERSION,
+				);
+				$info->banners = array(
+					'low'  => EMG_URL . 'assets/banner-772x250.jpg?v=' . EMG_VERSION,
+					'high' => EMG_URL . 'assets/banner-1544x500.jpg?v=' . EMG_VERSION,
+				);
+				if ( is_array( $info->sections ) ) {
+					$shots = array(
+						1 => 'Export: choose what to leave out and where to keep the file',
+						2 => 'Import: check the source and target site before you confirm',
+						3 => 'Done: the site address was updated',
+					);
+					$html  = '';
+					foreach ( $shots as $n => $caption ) {
+						$url   = esc_url( EMG_URL . 'assets/screenshot-' . $n . '.jpg?v=' . EMG_VERSION );
+						$html .= '<li><a href="' . $url . '"><img src="' . $url . '" alt="' . esc_attr( $caption ) . '"></a><p>' . esc_html( $caption ) . '</p></li>';
+					}
+					$changelog = $info->sections['changelog'] ?? null;
+					unset( $info->sections['changelog'] );
+					$info->sections['screenshots'] = '<ol>' . $html . '</ol>';
+					if ( null !== $changelog ) {
+						$info->sections['changelog'] = $changelog; // Keep it the last tab.
+					}
+				}
 			}
 			return $info;
 		}
